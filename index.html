@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hackmamba — Developer Marketing Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --deep-purple: #190041;
+    --brand-purple: #4F00A3;
+    --charcoal: #18202B;
+    --off-white: #F6F6F6;
+    --bg: #0D0020;
+    --bg2: #130030;
+    --bg3: #190041;
+    --border: rgba(255,255,255,0.07);
+    --border-purple: rgba(79,0,163,0.4);
+    --border-bright: rgba(255,255,255,0.14);
+    --text: #F6F6F6;
+    --text-dim: rgba(246,246,246,0.6);
+    --text-dimmer: rgba(246,246,246,0.32);
+    --accent-m: #C850F8;
+    --accent-g: #00F585;
+    --sans: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 16px; line-height: 1.6;
+    overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--brand-purple); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+    background: rgba(13,0,32,0.82);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-mark { display: flex; gap: 3px; align-items: flex-end; }
+  .logo-bar { width: 5px; border-radius: 2px; background: linear-gradient(180deg, var(--accent-m), var(--brand-purple)); }
+  .logo-bar:nth-child(1) { height: 18px; }
+  .logo-bar:nth-child(2) { height: 24px; }
+  .logo-bar:nth-child(3) { height: 14px; }
+  .logo-text { font-size: 17px; font-weight: 600; color: var(--text); letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 14px; font-weight: 400; color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-size: 13px; font-weight: 600; color: #fff;
+    background: linear-gradient(135deg, var(--brand-purple), #7C3AED);
+    padding: 9px 22px; border-radius: 6px; text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 0 20px rgba(79,0,163,0.4);
+  }
+  .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 48px 80px; position: relative; overflow: hidden;
+  }
+  .orb {
+    position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+  }
+  .orb-1 {
+    width: 600px; height: 600px; top: -100px; right: -100px;
+    background: radial-gradient(circle, rgba(79,0,163,0.5) 0%, rgba(200,80,248,0.12) 50%, transparent 70%);
+  }
+  .orb-2 {
+    width: 400px; height: 400px; bottom: -80px; left: -100px;
+    background: radial-gradient(circle, rgba(0,245,133,0.1) 0%, transparent 70%);
+  }
+  .orb-3 {
+    width: 280px; height: 280px; top: 42%; right: 22%;
+    background: radial-gradient(circle, rgba(200,80,248,0.1) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 72px 72px; pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 1100px; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 500; color: var(--accent-g);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 28px;
+  }
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent-g); box-shadow: 0 0 8px var(--accent-g); flex-shrink: 0;
+  }
+  .dot.m { background: var(--accent-m); box-shadow: 0 0 8px var(--accent-m); }
+
+  .hero h1 {
+    font-size: clamp(48px, 6.5vw, 88px); font-weight: 300;
+    line-height: 1.06; letter-spacing: -0.03em; color: #fff;
+    margin-bottom: 28px; max-width: 860px;
+  }
+  .hero h1 strong {
+    font-weight: 600;
+    background: linear-gradient(135deg, #fff 0%, var(--accent-m) 55%, #9F5EFF 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-sub {
+    font-size: 18px; font-weight: 300; color: var(--text-dim);
+    max-width: 500px; line-height: 1.7; margin-bottom: 44px;
+  }
+  .hero-ctas { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 72px; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--brand-purple), #7C3AED);
+    color: #fff; padding: 14px 32px; border-radius: 8px; text-decoration: none;
+    font-size: 15px; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 40px rgba(79,0,163,0.5), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(79,0,163,0.65), inset 0 1px 0 rgba(255,255,255,0.15); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px; color: var(--text-dim);
+    text-decoration: none; font-size: 15px; font-weight: 400;
+    border: 1px solid var(--border-bright); padding: 13px 28px; border-radius: 8px;
+    background: rgba(255,255,255,0.04); backdrop-filter: blur(8px);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { color: var(--text); border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.07); }
+
+  .trust-strip { border-top: 1px solid var(--border); padding-top: 32px; }
+  .trust-label { font-size: 11px; color: var(--text-dimmer); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px; }
+  .trust-logos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .trust-logo {
+    font-size: 12px; font-weight: 400; color: var(--text-dimmer);
+    padding: 5px 14px; border: 1px solid var(--border); border-radius: 100px;
+    background: rgba(255,255,255,0.02); backdrop-filter: blur(8px);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .trust-logo:hover { color: var(--text-dim); border-color: var(--border-bright); }
+  .trust-more { font-size: 12px; color: var(--accent-m); padding: 5px 14px; font-weight: 500; }
+
+  /* STATS */
+  .stats-section {
+    background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 72px 48px; position: relative; overflow: hidden;
+  }
+  .stats-section::before {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--brand-purple), transparent);
+  }
+  .stats-label { font-size: 11px; color: var(--text-dimmer); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 48px; text-align: center; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1100px; margin: 0 auto; }
+  .stat-item { padding: 0 40px; border-right: 1px solid var(--border); }
+  .stat-item:first-child { padding-left: 0; }
+  .stat-item:last-child { border-right: none; padding-right: 0; }
+  .stat-number {
+    font-size: 56px; font-weight: 200; line-height: 1; margin-bottom: 12px; letter-spacing: -0.04em;
+    background: linear-gradient(135deg, #fff 0%, var(--accent-m) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .stat-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .stat-desc { font-size: 13px; color: var(--text-dim); line-height: 1.55; font-weight: 300; }
+
+  /* SHARED SECTION */
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 500; color: var(--accent-g);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 20px;
+  }
+  .section-headline {
+    font-size: clamp(32px, 4vw, 52px); font-weight: 300;
+    line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 56px; max-width: 640px;
+  }
+  .section-headline strong { font-weight: 600; }
+  .grad { background: linear-gradient(135deg, #fff 0%, var(--accent-m) 70%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  /* PROBLEM */
+  .problem-wrap { padding: 120px 48px; max-width: 1100px; margin: 0 auto; }
+  .problem-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--border); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; margin-bottom: 56px;
+  }
+  .problem-item {
+    background: var(--bg2); padding: 24px 28px;
+    display: flex; align-items: flex-start; gap: 14px;
+    transition: background 0.2s;
+  }
+  .problem-item:hover { background: rgba(79,0,163,0.1); }
+  .problem-item.on { background: rgba(79,0,163,0.15); border-left: 2px solid var(--accent-m); padding-left: 26px; }
+  .pi-ico { font-size: 16px; flex-shrink: 0; margin-top: 2px; color: var(--text-dimmer); line-height: 1.6; }
+  .pi-ico.on { color: var(--accent-m); }
+  .problem-item p { font-size: 15px; color: var(--text-dim); line-height: 1.55; font-weight: 300; }
+  .problem-item.on p { color: var(--text); font-weight: 400; }
+  .bridge-line { font-size: 20px; font-style: italic; font-weight: 300; color: var(--text-dim); padding-left: 24px; border-left: 2px solid var(--brand-purple); line-height: 1.55; }
+
+  /* FRAMEWORK */
+  .framework-section {
+    padding: 120px 0; background: var(--bg2);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .framework-section::before {
+    content: ''; position: absolute; top: 50%; right: -200px; transform: translateY(-50%);
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,80,248,0.07) 0%, transparent 70%);
+    filter: blur(40px); pointer-events: none;
+  }
+  .framework-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+  .framework-intro {
+    font-size: 16px; color: var(--text-dim); font-weight: 300;
+    max-width: 480px; line-height: 1.65; margin-top: -32px; margin-bottom: 56px;
+  }
+
+  /* DAA TABLE */
+  .stages-table { width: 100%; border-collapse: collapse; }
+  .stages-table thead tr { border-bottom: 1px solid var(--border); }
+  .stages-table thead th {
+    font-size: 10px; font-weight: 500; color: var(--text-dimmer);
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 0; text-align: left;
+  }
+  .stages-table thead th:nth-child(1) { width: 56px; }
+  .stages-table thead th:nth-child(2) { width: 260px; padding-left: 32px; }
+  .stages-table thead th:nth-child(3) { padding-left: 40px; }
+
+  .s-row { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+  .s-row:last-child { border-bottom: none; }
+  .s-row:hover { background: rgba(79,0,163,0.07); }
+  .s-row td { vertical-align: middle; padding: 28px 0; }
+  .s-num { font-size: 11px; color: var(--text-dimmer); letter-spacing: 0.06em; width: 56px; }
+  .s-name { padding-left: 32px; padding-right: 24px; }
+  .s-eyebrow { font-size: 10px; font-weight: 500; color: var(--accent-m); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .s-title { font-size: 30px; font-weight: 300; color: #fff; letter-spacing: -0.02em; line-height: 1.1; }
+  .s-desc { padding-left: 40px; }
+  .s-desc p { font-size: 15px; color: var(--text-dim); line-height: 1.6; font-weight: 300; }
+
+  .framework-footer {
+    margin-top: 56px; padding: 36px 40px;
+    background: rgba(79,0,163,0.12); border: 1px solid var(--border-purple);
+    border-radius: 12px; backdrop-filter: blur(16px);
+    display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  }
+  .framework-footer h3 { font-size: 22px; font-weight: 500; color: #fff; margin-bottom: 6px; letter-spacing: -0.01em; }
+  .framework-footer p { font-size: 14px; color: var(--text-dim); font-weight: 300; line-height: 1.6; max-width: 500px; }
+  .pills { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+  .pill {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.04em;
+    padding: 5px 14px; border-radius: 100px;
+    border: 1px solid rgba(200,80,248,0.3); background: rgba(200,80,248,0.08); color: var(--accent-m);
+  }
+
+  /* SERVICES */
+  .services-section { padding: 120px 48px; max-width: 1100px; margin: 0 auto; }
+  .svc-card {
+    background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; margin-bottom: 12px; backdrop-filter: blur(8px);
+    transition: border-color 0.3s, background 0.3s; position: relative;
+  }
+  .svc-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, transparent, transparent);
+    transition: background 0.3s;
+  }
+  .svc-card:hover { border-color: var(--border-purple); background: rgba(79,0,163,0.06); }
+  .svc-card:hover::before { background: linear-gradient(90deg, transparent, rgba(200,80,248,0.35), transparent); }
+  .svc-head { padding: 28px 32px; display: flex; align-items: flex-start; gap: 24px; }
+  .svc-num { font-size: 11px; color: var(--text-dimmer); padding-top: 4px; flex-shrink: 0; width: 28px; letter-spacing: 0.05em; }
+  .svc-info { flex: 1; min-width: 0; }
+  .svc-title { font-size: 22px; font-weight: 500; color: #fff; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .svc-summary { font-size: 14px; color: var(--text-dim); line-height: 1.65; font-weight: 300; }
+  .svc-chips { padding: 0 32px 0 84px; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .chip {
+    font-size: 12px; color: var(--text-dim); font-weight: 400;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    padding: 4px 12px; border-radius: 100px;
+  }
+  .svc-quote { padding: 16px 32px 0 84px; }
+  .svc-quote blockquote {
+    font-size: 14px; font-style: italic; font-weight: 300; color: var(--text-dim);
+    line-height: 1.65; border-left: 1px solid var(--border-purple); padding-left: 16px; margin-bottom: 6px;
+  }
+  .q-attr { font-size: 11px; color: var(--text-dimmer); padding-left: 17px; }
+  .svc-cta { padding: 16px 32px 24px 84px; }
+  .svc-link {
+    font-size: 13px; font-weight: 500; color: var(--accent-m); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s;
+  }
+  .svc-link:hover { gap: 10px; }
+
+  /* CASE STUDIES */
+  .cases-section { padding: 120px 48px; background: var(--bg2); border-top: 1px solid var(--border); }
+  .cases-inner { max-width: 1100px; margin: 0 auto; }
+  .cases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 40px; }
+  .case-card {
+    background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; backdrop-filter: blur(8px);
+    transition: border-color 0.3s, transform 0.3s; position: relative;
+  }
+  .case-card:hover { border-color: var(--border-purple); transform: translateY(-4px); }
+  .case-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--brand-purple), var(--accent-m)); }
+  .case-body { padding: 36px; }
+  .case-client {
+    font-size: 11px; font-weight: 500; color: var(--accent-m);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .case-client::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .case-headline { font-size: 24px; font-weight: 400; line-height: 1.2; color: #fff; margin-bottom: 28px; letter-spacing: -0.02em; }
+  .cr { display: grid; grid-template-columns: 14px 1fr; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+  .cr-arrow { color: var(--text-dimmer); font-size: 12px; margin-top: 3px; }
+  .cr-title { font-size: 10px; font-weight: 500; color: var(--text-dimmer); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px; }
+  .cr-content { font-size: 13px; color: var(--text-dim); line-height: 1.55; font-weight: 300; }
+  .case-verdict { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .case-verdict blockquote { font-size: 14px; font-style: italic; font-weight: 300; color: var(--text-dim); line-height: 1.6; margin-bottom: 8px; }
+  .case-verdict cite { display: block; font-size: 11px; color: var(--text-dimmer); font-style: normal; }
+  .cases-footer { text-align: center; }
+  .all-cases {
+    font-size: 13px; font-weight: 500; color: var(--accent-m); text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(200,80,248,0.25); padding: 10px 24px; border-radius: 8px;
+    background: rgba(200,80,248,0.06); transition: gap 0.2s, background 0.2s;
+  }
+  .all-cases:hover { gap: 14px; background: rgba(200,80,248,0.1); }
+
+  /* TESTIMONIALS */
+  .testimonials-section { padding: 120px 48px; max-width: 1100px; margin: 0 auto; }
+  .testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .testi-card {
+    background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+    border-radius: 12px; padding: 36px; backdrop-filter: blur(8px);
+    transition: border-color 0.3s; position: relative; overflow: hidden;
+  }
+  .testi-card:hover { border-color: var(--border-purple); }
+  .testi-card.featured {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(79,0,163,0.2) 0%, rgba(24,32,43,0.4) 100%);
+    border-color: var(--border-purple);
+  }
+  .testi-card.featured::after {
+    content: ''; position: absolute; top: 0; right: 0;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,80,248,0.08) 0%, transparent 70%);
+    filter: blur(30px);
+  }
+  .qglyph { font-size: 48px; line-height: 1; color: var(--brand-purple); opacity: 0.5; margin-bottom: 16px; font-family: Georgia, serif; }
+  .testi-text { font-size: 16px; font-weight: 300; font-style: italic; color: var(--text); line-height: 1.7; margin-bottom: 24px; }
+  .testi-card.featured .testi-text { font-size: 20px; }
+  .testi-attr { display: flex; align-items: center; gap: 12px; }
+  .t-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand-purple), var(--accent-m));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: #fff; flex-shrink: 0;
+  }
+  .t-name { font-size: 14px; font-weight: 600; color: #fff; }
+  .t-role { font-size: 12px; color: var(--text-dimmer); font-weight: 300; }
+
+  /* CTA */
+  .cta-section {
+    padding: 120px 48px; background: var(--bg2);
+    border-top: 1px solid var(--border); position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 700px; height: 400px; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(79,0,163,0.22) 0%, transparent 70%);
+    filter: blur(60px); pointer-events: none;
+  }
+  .cta-inner { max-width: 680px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+  .cta-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 11px; font-weight: 500; color: var(--accent-g);
+    letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 28px; justify-content: center;
+  }
+  .cta-headline {
+    font-size: clamp(36px, 4.5vw, 56px); font-weight: 300;
+    line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 20px;
+  }
+  .cta-sub { font-size: 16px; color: var(--text-dim); font-weight: 300; line-height: 1.7; margin-bottom: 48px; }
+  .cta-buttons { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--brand-purple), #7C3AED);
+    color: #fff; padding: 16px 44px; border-radius: 8px; text-decoration: none;
+    font-size: 16px; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 60px rgba(79,0,163,0.5), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 60px rgba(79,0,163,0.65), inset 0 1px 0 rgba(255,255,255,0.15); }
+  .cta-link { font-size: 13px; color: var(--text-dimmer); text-decoration: none; transition: color 0.2s; }
+  .cta-link:hover { color: var(--text-dim); }
+
+  /* FOOTER */
+  footer { padding: 36px 48px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .footer-copy { font-size: 12px; color: var(--text-dimmer); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .fu { animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) both; }
+  .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.15s; } .d3 { animation-delay: 0.28s; } .d4 { animation-delay: 0.42s; } .d5 { animation-delay: 0.56s; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero, .problem-wrap, .services-section, .testimonials-section, .cta-section, .cases-section { padding: 80px 24px; }
+    .stats-section { padding: 60px 24px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .stat-item { border-right: none; padding: 0; }
+    .framework-section { padding: 80px 0; }
+    .framework-inner { padding: 0 24px; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .stages-table thead { display: none; }
+    .s-row { display: flex; flex-direction: column; padding: 24px 0; }
+    .s-row td { padding: 4px 0; }
+    .s-name { padding-left: 0; }
+    .s-desc { padding-left: 0; margin-top: 8px; }
+    .cases-grid, .testi-grid { grid-template-columns: 1fr; }
+    .testi-card.featured { grid-column: 1; }
+    .framework-footer { flex-direction: column; align-items: flex-start; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .hero { padding: 100px 24px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="logo-mark"><div class="logo-bar"></div><div class="logo-bar"></div><div class="logo-bar"></div></div>
+    <span class="logo-text">Hackmamba</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#framework">Framework</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+  </ul>
+  <a href="#audit" class="nav-cta">Book a call</a>
+</nav>
+
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-inner">
+    <div class="eyebrow fu d1"><span class="dot"></span>Developer marketing agency · Trusted by 50+ engineering-first teams</div>
+    <h1 class="fu d2">Drive developer adoption<br><strong>beyond content</strong></h1>
+    <p class="hero-sub fu d3">One touchpoint is never enough. Hackmamba is a developer marketing agency engineered to build trust across every GTM touchpoint.</p>
+    <div class="hero-ctas fu d4">
+      <a href="#audit" class="btn-primary">Book a discovery call →</a>
+      <a href="#cases" class="btn-secondary">See the results</a>
+    </div>
+    <div class="trust-strip fu d5">
+      <p class="trust-label">Teams at these companies already trust Hackmamba</p>
+      <div class="trust-logos">
+        <span class="trust-logo">Actian</span><span class="trust-logo">Cloudinary</span><span class="trust-logo">Flutterwave</span><span class="trust-logo">Novu</span><span class="trust-logo">Mia-Platform</span><span class="trust-logo">Celo</span><span class="trust-logo">GBG</span><span class="trust-logo">Appwrite</span><span class="trust-logo">Netlify</span><span class="trust-logo">Sourcegraph</span><span class="trust-logo">Doppler</span>
+        <span class="trust-more">+ 40 more</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <p class="stats-label">What full-cycle developer marketing delivers</p>
+  <div class="stats-grid">
+    <div class="stat-item reveal"><div class="stat-number">5.6M+</div><div class="stat-title">Developers reached</div><div class="stat-desc">Real developer audiences, built through marketing engineered to earn trust</div></div>
+    <div class="stat-item reveal"><div class="stat-number">5×</div><div class="stat-title">Faster to publish</div><div class="stat-desc">Mia-Platform published five times faster without adding headcount</div></div>
+    <div class="stat-item reveal"><div class="stat-number">50%</div><div class="stat-title">Faster integration</div><div class="stat-desc">Celo's developers went from evaluation to live in half the time</div></div>
+    <div class="stat-item reveal"><div class="stat-number">10%</div><div class="stat-title">Fewer support tickets</div><div class="stat-desc">Better docs, fewer confused developers, better product experience</div></div>
+  </div>
+</section>
+
+<section style="border-bottom: 1px solid var(--border);">
+  <div class="problem-wrap">
+    <div class="section-eyebrow reveal"><span class="dot"></span>The invisible problem</div>
+    <h2 class="section-headline reveal">Your developers are making decisions <span class="grad">you cannot see</span></h2>
+    <div class="problem-grid reveal">
+      <div class="problem-item"><span class="pi-ico">○</span><p>They read your docs and test your guides at midnight</p></div>
+      <div class="problem-item"><span class="pi-ico">○</span><p>They vet you on Reddit and dev blogs before talking to anyone</p></div>
+      <div class="problem-item"><span class="pi-ico">○</span><p>One touchpoint cannot win a decision made across a dozen</p></div>
+      <div class="problem-item"><span class="pi-ico">○</span><p>Right now, most of your touchpoints are not working</p></div>
+      <div class="problem-item on"><span class="pi-ico on">●</span><p>Leaders design for every stage — from discovery to advocacy</p></div>
+      <div class="problem-item on"><span class="pi-ico on">●</span><p>Every GTM touchpoint either builds or destroys trust</p></div>
+    </div>
+    <p class="bridge-line reveal">There is a framework for fixing that. Here is what it looks like.</p>
+  </div>
+</section>
+
+<section class="framework-section" id="framework">
+  <div class="framework-inner">
+    <div class="section-eyebrow reveal"><span class="dot m"></span>Developer Adoption Architecture</div>
+    <h2 class="section-headline reveal" style="margin-bottom: 16px;">The developer journey <span class="grad">built right</span></h2>
+    <p class="framework-intro reveal">Here is the full picture and what you get when each stage is deliberately built.</p>
+
+    <table class="stages-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Stage</th>
+          <th>What it means for you</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="s-row reveal">
+          <td class="s-num">01</td>
+          <td class="s-name"><div class="s-eyebrow">Qualified attention</div><div class="s-title">Discover</div></td>
+          <td class="s-desc"><p>Developers find you at the exact moment of need. You win because you were genuinely useful first.</p></td>
+        </tr>
+        <tr class="s-row reveal">
+          <td class="s-num">02</td>
+          <td class="s-name"><div class="s-eyebrow">Self-service conviction</div><div class="s-title">Evaluate</div></td>
+          <td class="s-desc"><p>They investigate on their own terms through docs and peer reviews. They arrive at the decision already convinced.</p></td>
+        </tr>
+        <tr class="s-row reveal">
+          <td class="s-num">03</td>
+          <td class="s-name"><div class="s-eyebrow">Rapid adoption</div><div class="s-title">Integrate</div></td>
+          <td class="s-desc"><p>Onboarding content slashes time-to-first-value. You get faster integrations, fewer support tickets, and higher trial-to-paid conversion.</p></td>
+        </tr>
+        <tr class="s-row reveal">
+          <td class="s-num">04</td>
+          <td class="s-name"><div class="s-eyebrow">Organic growth</div><div class="s-title">Advocate</div></td>
+          <td class="s-desc"><p>Power users recommend you in Slack and internal reviews. This builds a community-driven pipeline that lowers your acquisition costs.</p></td>
+        </tr>
+        <tr class="s-row reveal">
+          <td class="s-num">05</td>
+          <td class="s-name"><div class="s-eyebrow">Lasting efficiency</div><div class="s-title">Compound</div></td>
+          <td class="s-desc"><p>Each stage makes the next one more effective. Your marketing grows more efficient the longer it runs.</p></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="framework-footer reveal">
+      <div>
+        <h3>This is the Developer Adoption Architecture.</h3>
+        <p>The framework behind every Hackmamba engagement. Five stages. Six disciplines. One goal: developer trust that compounds across the whole journey.</p>
+      </div>
+      <div class="pills">
+        <span class="pill">5 stages</span>
+        <span class="pill">6 disciplines</span>
+        <span class="pill">1 goal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+  <div class="section-eyebrow reveal"><span class="dot"></span>What we do</div>
+  <h2 class="section-headline reveal">Six disciplines. One architecture.<br><strong>Every developer touchpoint covered.</strong></h2>
+
+  <div class="svc-card reveal">
+    <div class="svc-head">
+      <div class="svc-num">01</div>
+      <div class="svc-info"><div class="svc-title">Developer Marketing Content & SEO</div><div class="svc-summary">Your next developer customer is searching right now. Engineer-written tutorials, technical guides, SEO-structured content, and thought leadership built to hold up to dev scrutiny. Every piece is reviewed for technical accuracy before it's published.</div></div>
+    </div>
+    <div class="svc-chips"><span class="chip">5.6M+ developers reached</span><span class="chip">9.7 quality rating</span><span class="chip">1,700+ pieces published</span><span class="chip">5× faster for Mia-Platform</span></div>
+    <div class="svc-quote"><blockquote>"The quality of our technical content programme has improved greatly. They always bring great ideas to every conversation."</blockquote><div class="q-attr">Kevin Lynch — Director of Content Marketing, Cloudinary</div></div>
+    <div class="svc-cta"><a href="#" class="svc-link">Start creating dev content →</a></div>
+  </div>
+
+  <div class="svc-card reveal">
+    <div class="svc-head">
+      <div class="svc-num">02</div>
+      <div class="svc-info"><div class="svc-title">Product Documentation</div><div class="svc-summary">Stop losing developers mid-trial. API references, onboarding guides, getting started flows, and full documentation systems built or restructured on Mintlify, Docusaurus, GitBook, or wherever your docs live.</div></div>
+    </div>
+    <div class="svc-chips"><span class="chip">50% faster integration for Celo</span><span class="chip">250+ pages in 3 weeks</span><span class="chip">GBG GO: zero to launch in 90 days</span><span class="chip">10% fewer support tickets</span></div>
+    <div class="svc-quote"><blockquote>"They helped us reorganise our documentation with speed and clarity. What I appreciate most is how independently they work."</blockquote><div class="q-attr">Sophia Dew — Dev Rel Engineering Lead, Celo</div></div>
+    <div class="svc-cta"><a href="#" class="svc-link">Start creating technical docs →</a></div>
+  </div>
+
+  <div class="svc-card reveal">
+    <div class="svc-head">
+      <div class="svc-num">03</div>
+      <div class="svc-info"><div class="svc-title">Strategy & Leadership</div><div class="svc-summary">Most developer content programmes share the same invisible problem: strategy ownership. Get a dedicated content strategy leader who plans the full programme and gives your leadership team visibility into what's working and what to fund next.</div></div>
+    </div>
+    <div class="svc-quote"><blockquote>"With the work being handled, I can now dedicate more time to strategic thinking. The process is clear and fully transparent."</blockquote><div class="q-attr">Paolo Martinoli — Technical Writer, Mia-Platform</div></div>
+    <div class="svc-cta"><a href="#" class="svc-link">Work with us →</a></div>
+  </div>
+
+  <div class="svc-card reveal">
+    <div class="svc-head">
+      <div class="svc-num">04</div>
+      <div class="svc-info"><div class="svc-title">Developer Community & Events</div><div class="svc-summary">Communities grow from giving developers challenges that sharpen their skills, events that connect them to peers, and content that treats them as practitioners. Hackathons, developer events, and DevRel partnerships that generate real engagement.</div></div>
+    </div>
+    <div class="svc-chips"><span class="chip">17 developer events</span><span class="chip">Actian VectorAI Hackathon</span><span class="chip">Jamstack w/ Auth0 & GitHub</span><span class="chip">1,500-member creator network</span></div>
+    <div class="svc-cta"><a href="#" class="svc-link">Work with us →</a></div>
+  </div>
+
+  <div class="svc-card reveal">
+    <div class="svc-head">
+      <div class="svc-num">05</div>
+      <div class="svc-info"><div class="svc-title">Performance Marketing</div><div class="svc-summary">Developer audiences are uniquely unforgiving of bad advertising. Developer-specific campaign design, channel strategy, and performance management built to the same technical accuracy standards as every other discipline. Engineer-reviewed creative. Product-informed targeting.</div></div>
+    </div>
+    <div class="svc-quote"><blockquote>"We consider Hackmamba a partner. Before we do anything around the developer ecosystem, we discuss it with them first."</blockquote><div class="q-attr">Oluwarotimi Okungbaye — Manager Enterprise Marketing, Flutterwave</div></div>
+    <div class="svc-cta"><a href="#" class="svc-link">Start targeting devs →</a></div>
+  </div>
+
+  <div class="svc-card reveal">
+    <div class="svc-head">
+      <div class="svc-num">06</div>
+      <div class="svc-info"><div class="svc-title">AI-Native Content Architecture</div><div class="svc-summary">When a developer asks Claude or ChatGPT how to handle authentication with your API, the answer depends on whether your content is structured for retrieval. Get documentation and content built for LLM retrieval from the ground up.</div></div>
+    </div>
+    <div class="svc-cta"><a href="#" class="svc-link">Work with us →</a></div>
+  </div>
+</section>
+
+<section class="cases-section" id="cases">
+  <div class="cases-inner">
+    <div class="section-eyebrow reveal"><span class="dot"></span>Case studies</div>
+    <h2 class="section-headline reveal">What full-cycle developer marketing looks like <span class="grad">in practice.</span></h2>
+    <div class="cases-grid">
+      <div class="case-card reveal">
+        <div class="case-body">
+          <div class="case-client">Mia-Platform</div>
+          <div class="case-headline">5× Faster Publishing, Better-Qualified Pipeline</div>
+          <div class="cr"><div class="cr-arrow">→</div><div><div class="cr-title">The situation</div><div class="cr-content">High costs and slow production. The internal team spent more time rewriting content than leading strategy.</div></div></div>
+          <div class="cr"><div class="cr-arrow">→</div><div><div class="cr-title">What changed</div><div class="cr-content">Scaled production externally, freeing the internal team to focus on the product roadmap and business decisions.</div></div></div>
+          <div class="cr"><div class="cr-arrow">↗</div><div><div class="cr-title">Outcome</div><div class="cr-content">5× faster publishing, improved organic traffic, better-targeted prospects more prepared for sales.</div></div></div>
+          <div class="case-verdict"><blockquote>"The process is clear and transparent. I always know exactly which stage each article is in."</blockquote><cite>Paolo Martinoli, Technical Writer</cite></div>
+        </div>
+      </div>
+      <div class="case-card reveal">
+        <div class="case-body">
+          <div class="case-client">GBG GO</div>
+          <div class="case-headline">Launch-Ready Documentation from Zero in 90 Days</div>
+          <div class="cr"><div class="cr-arrow">→</div><div><div class="cr-title">The situation</div><div class="cr-content">Product was market-ready with no documentation or technical writers. Engineering was carrying the entire knowledge gap.</div></div></div>
+          <div class="cr"><div class="cr-arrow">→</div><div><div class="cr-title">What changed</div><div class="cr-content">Built a Mintlify site from scratch: API references, onboarding flows, and automated docs pulled from the codebase.</div></div></div>
+          <div class="cr"><div class="cr-arrow">↗</div><div><div class="cr-title">Outcome</div><div class="cr-content">Launch-ready in under 90 days. Engineering moved back to the roadmap; three complete user flows handled.</div></div></div>
+          <div class="case-verdict"><blockquote>"They took ownership from setup to content. Their best practices made our docs clear and easy to use."</blockquote><cite>Argelia Herrera, Product Manager</cite></div>
+        </div>
+      </div>
+    </div>
+    <div class="cases-footer"><a href="#" class="all-cases reveal">Read all case studies →</a></div>
+  </div>
+</section>
+
+<section class="testimonials-section" id="testimonials">
+  <div class="section-eyebrow reveal"><span class="dot"></span>What clients say</div>
+  <h2 class="section-headline reveal">What the people responsible for developer growth say about <span class="grad">the difference.</span></h2>
+  <div class="testi-grid">
+    <div class="testi-card featured reveal">
+      <div class="qglyph">"</div>
+      <div class="testi-text">Working with Hackmamba is like having a 10× Technical Writer on your team. They have helped accelerate our feature delivery times while providing expert opinion on what works and what does not.</div>
+      <div class="testi-attr"><div class="t-avatar">DG</div><div><div class="t-name">Dima Grossman</div><div class="t-role">Co-Founder & CTO, Novu</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="qglyph">"</div>
+      <div class="testi-text">The quality of our technical content program has improved greatly. Because they are so dialed into the latest trends and topics, they always bring great ideas to every conversation.</div>
+      <div class="testi-attr"><div class="t-avatar">KL</div><div><div class="t-name">Kevin Lynch</div><div class="t-role">Director of Content Marketing, Cloudinary</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="qglyph">"</div>
+      <div class="testi-text">They take complex topics and translate them into clear, engaging content that speaks directly to our audience.</div>
+      <div class="testi-attr"><div class="t-avatar">LB</div><div><div class="t-name">Lyndsie Berens</div><div class="t-role">Head of Marketing, Doppler</div></div></div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="qglyph">"</div>
+      <div class="testi-text">We consider Hackmamba a partner. Before we do anything around the developer ecosystem, we discuss it with them first.</div>
+      <div class="testi-attr"><div class="t-avatar">OO</div><div><div class="t-name">Oluwarotimi Okungbaye</div><div class="t-role">Manager Enterprise Marketing, Flutterwave</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="audit">
+  <div class="cta-inner">
+    <div class="cta-eyebrow reveal"><span class="dot"></span>Free developer marketing audit<span class="dot"></span></div>
+    <h2 class="cta-headline reveal">Find out where your developer adoption is <span class="grad">stalling.</span></h2>
+    <p class="cta-sub reveal">A Developer Marketing Audit is a 30-minute conversation where you get an honest map of which touchpoints are working, where developers are dropping off, and what a full-cycle programme could fix in 90 days.</p>
+    <div class="cta-buttons reveal">
+      <a href="#" class="cta-btn">Get a free Developer Marketing Audit →</a>
+      <a href="#cases" class="cta-link">Not ready yet? Read the case studies first →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="nav-logo" href="#">
+    <div class="logo-mark"><div class="logo-bar"></div><div class="logo-bar"></div><div class="logo-bar"></div></div>
+    <span class="logo-text">Hackmamba</span>
+  </a>
+  <p class="footer-copy">© 2025 Hackmamba · Developer Marketing Agency</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+    obs.observe(el);
+  });
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === `#${cur}` ? '#F6F6F6' : ''; });
+  }, { passive: true });
+</script>
+</body>
+</html>
